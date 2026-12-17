@@ -16,8 +16,10 @@ def main():
         return 0
     if scenario not in ('clean', 'nonzero', 'slow', 'stdout', 'stderr', 'both'):
         raise ValueError('unknown scenario')
-    print('fixture:stdout', flush=True)
-    print('fixture:stderr', file=sys.stderr, flush=True)
+    sys.stdout.buffer.write(b'fixture:stdout\n')
+    sys.stdout.buffer.flush()
+    sys.stderr.buffer.write(b'fixture:stderr\n')
+    sys.stderr.buffer.flush()
     if scenario == 'slow':
         time.sleep(HOLD)
     if scenario in ('stdout', 'stderr', 'both'):
@@ -37,8 +39,10 @@ def main():
                     child.wait()
                     raise RuntimeError('holder failed to start')
                 time.sleep(0.005)
-            print('fixture:holder-ready', flush=True)
-            print('fixture:holder-ready', file=sys.stderr, flush=True)
+            sys.stdout.buffer.write(b'fixture:holder-ready\n')
+            sys.stdout.buffer.flush()
+            sys.stderr.buffer.write(b'fixture:holder-ready\n')
+            sys.stderr.buffer.flush()
             # The fixture intentionally exits while its finite child holds a pipe.
             # Suppress Popen's un-reaped-child warning only in this fixture process.
             import warnings

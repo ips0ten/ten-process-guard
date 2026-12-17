@@ -1,5 +1,7 @@
 """UTF-8 wire-format regression checks for trusted adapter reports."""
 import json
+import os
+import subprocess
 import sys
 import unittest
 
@@ -48,7 +50,8 @@ class UnicodeWireTests(unittest.TestCase):
                 decode_report(encoded(outcome=outcome))
 
     def test_supervisor_rejects_nonportable_reports(self):
-        for raw in (json.dumps(BASE).encode('utf-16'),
+        for raw in (json.dumps(BASE).encode('utf-8-sig'),
+                    json.dumps(BASE).encode('utf-16'),
                     json.dumps(BASE).encode('utf-32'),
                     encoded(extra='\ud800'), encoded(extra={'\udfff': 0}),
                     b'{"x":"\xff"}'):
@@ -58,6 +61,24 @@ class UnicodeWireTests(unittest.TestCase):
                 result = run_case(cmd, 'clean')
                 self.assertEqual(result['classification'], 'invalid_report')
                 json.dumps(result, allow_nan=False).encode('utf-8')
+
+    def test_cli_utf8_under_inherited_output_encoding(self):
+        command = [sys.executable, '-m', 'ten_process_guard', '--scenario', 'clean',
+                   '--', sys.executable, '-m', 'ten_process_guard.python_adapter']
+        for encoding in ('utf-8-sig', 'utf-16-le', 'utf-32-le'):
+            with self.subTest(encoding=encoding):
+                result = subprocess.run(
+                    command, capture_output=True, timeout=20,
+                    env=dict(os.environ, PYTHONIOENCODING=encoding),
+                )
+                self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
+                self.assertFalse(result.stdout.startswith(b'\xef\xbb\xbf'))
+                report = json.loads(result.stdout.decode('utf-8', 'strict'))
+                self.assertEqual(report['schema_version'], 1)
+                case, = report['cases']
+                self.assertEqual(case['classification'], 'within_contract')
+                self.assertIn('fixture:stdout', case['adapter_result']['stdout'].splitlines())
+                self.assertIn('fixture:stderr', case['adapter_result']['stderr'].splitlines())
 
     def test_supervisor_valid_report(self):
         raw = encoded(extra='\U0001f600')

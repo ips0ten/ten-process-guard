@@ -34,6 +34,9 @@ The probe appends `budget_seconds executable arg...` to the adapter command. The
 
 The outcome is `completed`, `timeout`, `pipe_deadline`, or `error`. A completed report requires an integer return code; for other outcomes, an unknown return code may be `null`. The default timing is a 3-second budget, 2-second tolerance, and 12-second outer watchdog; adapter startup is included. Exit 0 means all selected cases met this probe's contract. Exit 1 means at least one did not. Use `--scenario` to select cases or `--repeat` for repeated observations.
 
+The probe writes its schema-v1 JSON result to stdout as UTF-8 without a BOM,
+even when Python's text-stream encoding is overridden.
+
 Use only trusted local adapters and the included fixtures. The watchdog bounds the direct adapter process, not a process tree; the descendants in these fixtures self-exit. The stdout input limit is a report-decoding limit, not a disk quota. Timing is host-dependent, and this prototype makes no cross-platform or performance claims.
 
 ## Background

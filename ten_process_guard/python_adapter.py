@@ -16,7 +16,7 @@ def main():
     except subprocess.TimeoutExpired as e:
         report = dict(outcome='timeout', returncode=None,
                       stdout=text(e.stdout), stderr=text(e.stderr))
-    print(json.dumps(report))
+    sys.stdout.buffer.write((json.dumps(report) + '\n').encode('utf-8'))
 
 
 if __name__ == "__main__":

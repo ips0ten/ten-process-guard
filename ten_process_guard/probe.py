@@ -156,7 +156,8 @@ def main():
                  for i in range(args.repeat) for case in (args.scenario or SCENARIOS)]
     except ValueError as exc:
         parser.error(str(exc))
-    print(json.dumps({'schema_version': 1, 'adapter': adapter, 'cases': cases}, indent=2, allow_nan=False))
+    report = {'schema_version': 1, 'adapter': adapter, 'cases': cases}
+    sys.stdout.buffer.write((json.dumps(report, indent=2, allow_nan=False) + '\n').encode('utf-8'))
     return 0 if all(c['classification'] == 'within_contract' for c in cases) else 1
 
 
