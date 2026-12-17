@@ -1,0 +1,3 @@
+include LICENSE README.md probe.py audit_installed.py
+recursive-include adapters *.py *.mjs *.go
+recursive-include tests *.py
