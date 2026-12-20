@@ -34,6 +34,13 @@ The probe appends `budget_seconds executable arg...` to the adapter command. The
 
 The outcome is `completed`, `timeout`, `pipe_deadline`, or `error`. A completed report requires an integer return code; for other outcomes, an unknown return code may be `null`. The default timing is a 3-second budget, 2-second tolerance, and 12-second outer watchdog; adapter startup is included. Exit 0 means all selected cases met this probe's contract. Exit 1 means at least one did not. Use `--scenario` to select cases or `--repeat` for repeated observations.
 
+The elapsed-time check is an upper bound: with the defaults, the adapter may
+return in up to 5 seconds, including startup. Passing the `slow` fixture does
+not prove the child received a full 3-second grace period or show when
+cancellation began. For inherited-pipe fixtures, closing pipes earlier can be
+correct after the direct child exits (for example, the Go adapter's `WaitDelay`
+can start at that exit).
+
 The probe writes its schema-v1 JSON result to stdout as UTF-8 without a BOM,
 even when Python's text-stream encoding is overridden.
 
