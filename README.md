@@ -41,6 +41,38 @@ cancellation began. For inherited-pipe fixtures, closing pipes earlier can be
 correct after the direct child exits (for example, the Go adapter's `WaitDelay`
 can start at that exit).
 
+### Interpreting the Windows Python probe
+
+The Python adapter deliberately measures the standard library's
+`subprocess.run(..., capture_output=True, timeout=...)` behavior, not a
+platform-specific workaround. The [December 20, 2026 Windows x64 probe
+(CPython 3.13.5)](https://github.com/ips0ten/ten-process-guard/actions/runs/50609558321)
+reported:
+
+| Scenario | Elapsed | Classification |
+| --- | ---: | --- |
+| `clean` | 0.110 s | `within_contract` |
+| `slow` | 3.057 s | `within_contract` |
+| `both` | 8.144 s | `deadline_overrun` |
+
+The configured upper bound was 5 seconds (3-second budget plus 2-second
+tolerance). Both inherited-pipe readiness markers were captured, and
+the probe exited 1; the response was a valid timeout report, not an
+outer-watchdog event. In [CPython 3.13.5's implementation](https://github.com/python/cpython/blob/v3.13.5/Lib/subprocess.py),
+Windows timeout handling kills the direct child and then collects pipe
+output without a second timeout. Descendants can keep the pipes open,
+consistent with [CPython issue #87512](https://github.com/python/cpython/issues/87512).
+This is evidence of an adapter deadline limitation in that specific run,
+not by itself a malfunction of the probe or a claim about every Python
+version. Keep the failed classification visible rather than relaxing the
+threshold.
+
+To repeat the subset locally:
+
+```sh
+python -m ten_process_guard --scenario clean --scenario slow --scenario both -- python -m ten_process_guard.python_adapter
+```
+
 The probe writes its schema-v1 JSON result to stdout as UTF-8 without a BOM,
 even when Python's text-stream encoding is overridden.
 
