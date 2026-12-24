@@ -24,6 +24,17 @@ The last command is a negative control: without Go's `WaitDelay`, it can exit 1 
 
 To build a local wheel, run `python3.13 -m pip wheel --no-deps --wheel-dir dist .` in a Python 3.13+ environment with pip. Installing that wheel provides the `ten-process-guard` command. The Python package has no runtime dependencies; the Node and Go adapters are source examples, not wheel contents. This is a development snapshot, not a PyPI release.
 
+To verify the wheel from a separate temporary virtual environment, run
+`python3.13 audit_installed.py --smoke-only dist/ten_process_guard-0.1.0.dev2-py3-none-any.whl`
+(use `python` on Windows). The smoke audit checks metadata, both installed
+entry points, clean and nonzero cases, and a missing-adapter negative control.
+Omit `--smoke-only` to require all six timing fixtures to meet the contract;
+this is not a guaranteed result on every OS. The wheel smoke does not check
+inherited-pipe deadlines or descendant containment; use the separate native
+adapter probe for that evidence. Run the audit in a trusted environment; it
+clears common Python import-path overrides for the child commands, but is
+not a sandbox for an untrusted wheel or caller.
+
 ## Adapter contract
 
 The probe appends `budget_seconds executable arg...` to the adapter command. The adapter runs the supplied fixture and emits exactly one UTF-8 JSON object without a BOM:
