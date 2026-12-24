@@ -89,6 +89,25 @@ even when Python's text-stream encoding is overridden.
 
 Use only trusted local adapters and the included fixtures. The watchdog bounds the direct adapter process, not a process tree; the descendants in these fixtures self-exit. The stdout input limit is a report-decoding limit, not a disk quota. Timing is host-dependent, and this prototype makes no cross-platform or performance claims.
 
+## Direct-child file-spool contrast
+
+A separate, source-only [file-spool contrast study](research/file-spool-study.md)
+compares the unchanged Python reference adapter with direct-child waits
+using regular temporary files for stdout and stderr. It uses the same
+six trusted fixtures and original timing contract. A completed report
+for an inherited-holder fixture is still classified as
+`unexpected_outcome`; it is not equivalent to a pipe deadline or a
+replacement for the reference adapter. The study records a finite
+snapshot, not stream completeness, descendant containment or a disk
+quota. Run from the repository checkout:
+
+```sh
+python3.13 -B -W error::ResourceWarning file_spool_study.py
+```
+
+The contrast diagnostic's exit status describes matching observations,
+not contract success; both models' contract results remain explicit.
+
 ## Background
 
 [CPython](https://github.com/python/cpython/issues/76116), [Go](https://github.com/golang/go/issues/50436), and [Node.js](https://github.com/nodejs/node/issues/67197) document related subprocess behavior. The project provides a common diagnostic, not a replacement for mechanisms such as Go's [WaitDelay](https://pkg.go.dev/os/exec#Cmd).
