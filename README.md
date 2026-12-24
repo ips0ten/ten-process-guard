@@ -115,6 +115,13 @@ fixture and Linux pidfd termination observation, with before-snapshot
 and no-write controls. It is source-only and does not modify the
 reference adapter or its deadline contract.
 
+## Go and Node runtime contrast
+
+A separate [runtime contrast study](research/runtime-contrast-study.md) records
+72 Linux fixture observations across the existing Go and Node adapters,
+including an intentionally failing zero-`WaitDelay` control. This compares
+deadline classifications, not runtime speed or descendant containment.
+
 ## Background
 
 [CPython](https://github.com/python/cpython/issues/76116), [Go](https://github.com/golang/go/issues/50436), and [Node.js](https://github.com/nodejs/node/issues/67197) document related subprocess behavior. The project provides a common diagnostic, not a replacement for mechanisms such as Go's [WaitDelay](https://pkg.go.dev/os/exec#Cmd).

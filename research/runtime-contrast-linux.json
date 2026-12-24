@@ -1,0 +1,1119 @@
+{
+  "schema_version": 1,
+  "source_commit": "7a7bcc47835df940bc4510967a98b0dbda9d38bb",
+  "source_tree": "241c0da87fdd3a071d599fdfbacb456b82e17bd3",
+  "environment": {
+    "os": "Linux 6.18.64 x86_64",
+    "fixture_python": "3.13.5",
+    "node": "24.24.0",
+    "libuv": "1.52.1",
+    "go": "1.27.5 linux/amd64",
+    "go_archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "go_adapter_binary_sha256": "4276c0cf40c47136b1ad7090919e849385f9b830aaeea5ed23b643173ccbe7bb"
+  },
+  "budget_seconds": 3,
+  "tolerance_seconds": 2,
+  "watchdog_seconds": 12,
+  "fixture_hold_seconds": 8,
+  "provenance": "Two separately prepared checkouts/builds/runs on one shared Linux host. Each arm has two repeats; series may overlap in time. Only adapter argv absolute executable path normalized. All observed case results preserved; report digests are pre-normalization.",
+  "series": [
+    {
+      "series": "A",
+      "arm": "go_wait_200",
+      "original_report_sha256": "57727ff36a08fbb24148bd59e18eca0a0accc5248c3aaf69ccd4f1dc8403556b",
+      "process_exit": 0,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "./go-wait",
+          "200"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.06468488300015451,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.06440898599976208,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0433557930009556,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 0.37427853000008326,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 0.4237405479998415,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 0.3208138330010115,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.11553114100024686,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.1339520050005376,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.047069519001525,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 0.3164602750002814,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 0.42914180399930046,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 0.5396339109993278,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    },
+    {
+      "series": "A",
+      "arm": "go_wait_0",
+      "original_report_sha256": "11a3fef55eb113663947e2b8f30c4d407b231f5f96e8a0b5ed546fd8598e8b7c",
+      "process_exit": 1,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "./go-wait",
+          "0"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.13156465199972445,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.202620048999961,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0173898810007813,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 8.154340797998884,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 8.36405959700096,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 8.080051372000526,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.06558255300114979,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.06412550999993982,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0522276119991147,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 8.191896448999614,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 8.124151817999518,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 8.12907654800074,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    },
+    {
+      "series": "A",
+      "arm": "node_spawn_sync",
+      "original_report_sha256": "e9721303d9302a9080f06676af5d9ea58eadec60111e6f8ee4e41d6e9a170196",
+      "process_exit": 0,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "node",
+          "adapters/node_sync.mjs"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.21563809699910053,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.21570771699953184,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.2017377079992,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": null,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 3.1283464150001237,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 3.1834329579996847,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 3.1309497130005184,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.21900528600053804,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.24101069100106542,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.200493868000194,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": null,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 3.1524827379998897,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 3.1491637349990924,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 3.1854200400011905,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    },
+    {
+      "series": "B",
+      "arm": "go_wait_200",
+      "original_report_sha256": "3e53628875df34a0f2951891c052100b22fc8c870971503642a14cb2a8d6c8d2",
+      "process_exit": 0,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "./go-wait",
+          "200"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.06496562600113975,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.06466857200030063,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0234061219998694,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 0.37497531900044123,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 0.31681291699896974,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 0.31789775700053724,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.11572248700031196,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.06464789200072119,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0358474889999343,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 0.4250941749996855,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 0.31556868000006943,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 0.31694258300012734,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "pipe_deadline",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    },
+    {
+      "series": "B",
+      "arm": "go_wait_0",
+      "original_report_sha256": "78328c1a5498d2b7fa7c4a43a2bd61a6f5d3202f039e67c8cf09137f692e8ee8",
+      "process_exit": 1,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "./go-wait",
+          "0"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.11563064999972994,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.06461944600050629,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0557302470006107,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 8.151024206999864,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 8.345991191999929,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 8.14526744900104,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.11616272799983562,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.11555998500080022,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.0476942080003937,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": -1,
+              "stderr": "fixture:stderr\n",
+              "stdout": "fixture:stdout\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 8.225100232000841,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 8.169497018001493,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 8.147872862999066,
+            "budget_s": 3.0,
+            "classification": "deadline_overrun",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stderr": "fixture:stderr\nfixture:holder-ready\n",
+              "stdout": "fixture:stdout\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    },
+    {
+      "series": "B",
+      "arm": "node_spawn_sync",
+      "original_report_sha256": "4abbcdf097a57c50dc78e837aae9882ae7bad3f7c52261038673ffaf04c1cc19",
+      "process_exit": 0,
+      "report": {
+        "schema_version": 1,
+        "adapter": [
+          "node",
+          "adapters/node_sync.mjs"
+        ],
+        "cases": [
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.2661713449997478,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.2665805630003888,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.1445757660003437,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": null,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 3.1446215899995877,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 3.243831848998525,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 3.2772477689995867,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 1
+          },
+          {
+            "scenario": "clean",
+            "elapsed_s": 0.2755444060003356,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 0,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "nonzero",
+            "elapsed_s": 0.317071022998789,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "completed",
+              "returncode": 7,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "slow",
+            "elapsed_s": 3.2514859979983157,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": null,
+              "stdout": "fixture:stdout\n",
+              "stderr": "fixture:stderr\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stdout",
+            "elapsed_s": 3.1918066419984825,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "stderr",
+            "elapsed_s": 3.1273521980001533,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          },
+          {
+            "scenario": "both",
+            "elapsed_s": 3.1556809330013493,
+            "budget_s": 3.0,
+            "classification": "within_contract",
+            "adapter_result": {
+              "outcome": "timeout",
+              "returncode": 0,
+              "stdout": "fixture:stdout\nfixture:holder-ready\n",
+              "stderr": "fixture:stderr\nfixture:holder-ready\n"
+            },
+            "adapter_stderr": "",
+            "repetition": 2
+          }
+        ]
+      }
+    }
+  ]
+}
