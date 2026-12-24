@@ -8,10 +8,22 @@ import time
 HOLD = 8.0
 
 
+def publish_ready(ready):
+    # The parent removes this directory as soon as the marker appears.
+    # Finish writing and close the sibling before publishing the marker name.
+    pending = ready.with_name(ready.name + '.tmp')
+    try:
+        pending.write_text('ready', encoding='ascii')
+        pending.replace(ready)
+    except BaseException:
+        pending.unlink(missing_ok=True)
+        raise
+
+
 def main():
     scenario = sys.argv[1]
     if scenario == 'holder':
-        pathlib.Path(sys.argv[2]).write_text('ready', encoding='ascii')
+        publish_ready(pathlib.Path(sys.argv[2]))
         time.sleep(HOLD)
         return 0
     if scenario not in ('clean', 'nonzero', 'slow', 'stdout', 'stderr', 'both'):

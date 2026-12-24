@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/windows-probe.yml'
       - 'ten_process_guard/**'
+      - 'tests/test_fixture_ready.py'
 
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
         run: |
           git rev-parse HEAD
           python -VV
+      - name: Check ready marker publication
+        run: python -W error::ResourceWarning -m unittest discover -s tests -p test_fixture_ready.py -v
       - name: Probe direct-child and inherited-pipe timing
         run: >-
           python -m ten_process_guard
