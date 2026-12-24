@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "purpose": "contrast_not_adapter_contract",
+  "source_sha256": {
+    "file_spool_study.py": "f61ffcc517a40b02e2474b47006dd5b8825364245b24dcd8ea0d17930a8f816c",
+    "ten_process_guard/fixture.py": "af3704a0efe5a7d93e25ea89ee9cf89bcf3286800080220c3a3d09b83a3b65bf",
+    "ten_process_guard/python_adapter.py": "eb8cd7786278ed4808c126ed59860b21f36c21f3f18f84a7c44ca8df2c6b0aae",
+    "ten_process_guard/probe.py": "4ff092d15aa9d57cd36c45662cd9763285deb8bde938d4cdf216d8eb1edbc0c8"
+  },
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "budget_s": 3.0,
+  "tolerance_s": 2.0,
+  "watchdog_s": 12.0,
+  "holder_pair_wait_s": 8.25,
+  "reference_contract_pass": true,
+  "files_contract_pass": false,
+  "observations_match": true,
+  "cases": [
+    {
+      "scenario": "clean",
+      "elapsed_s": 0.11482573900138959,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "clean",
+      "elapsed_s": 0.2720480380085064,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "nonzero",
+      "elapsed_s": 0.11514657200314105,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 7,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "nonzero",
+      "elapsed_s": 0.16475420600909274,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 7,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "slow",
+      "elapsed_s": 3.083890173002146,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "slow",
+      "elapsed_s": 3.1059148749918677,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stdout",
+      "elapsed_s": 3.0984510709968163,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stdout",
+      "elapsed_s": 0.21636276600474957,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stderr",
+      "elapsed_s": 3.144513541003107,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stderr",
+      "elapsed_s": 0.26859876498929225,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "both",
+      "elapsed_s": 3.104019103004248,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "both",
+      "elapsed_s": 0.21871964399178978,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 1,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "clean",
+      "elapsed_s": 0.11507926799822599,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "clean",
+      "elapsed_s": 0.11458876699907705,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "nonzero",
+      "elapsed_s": 0.21708285399654415,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 7,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "nonzero",
+      "elapsed_s": 0.1146331369964173,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 7,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "slow",
+      "elapsed_s": 3.0774925839941716,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "slow",
+      "elapsed_s": 3.0861291629989864,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\n",
+        "stderr": "fixture:stderr\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stdout",
+      "elapsed_s": 0.2189123370044399,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stdout",
+      "elapsed_s": 3.092199981008889,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stderr",
+      "elapsed_s": 0.2170496749895392,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "stderr",
+      "elapsed_s": 3.0751818870048737,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    },
+    {
+      "scenario": "both",
+      "elapsed_s": 0.2898123160121031,
+      "budget_s": 3.0,
+      "classification": "unexpected_outcome",
+      "adapter_result": {
+        "outcome": "completed",
+        "returncode": 0,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "files",
+      "observation_matches": true
+    },
+    {
+      "scenario": "both",
+      "elapsed_s": 3.0807441319921054,
+      "budget_s": 3.0,
+      "classification": "within_contract",
+      "adapter_result": {
+        "outcome": "timeout",
+        "returncode": null,
+        "stdout": "fixture:stdout\nfixture:holder-ready\n",
+        "stderr": "fixture:stderr\nfixture:holder-ready\n"
+      },
+      "adapter_stderr": "",
+      "repetition": 2,
+      "model": "reference",
+      "observation_matches": true
+    }
+  ]
+}

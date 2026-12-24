@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ten-process-guard"
+version = "0.1.0.dev2"
+description = "Cross-runtime subprocess deadline diagnostic prototype"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+ten-process-guard = "ten_process_guard.probe:main"
+
+[tool.setuptools]
+packages = ["ten_process_guard"]
